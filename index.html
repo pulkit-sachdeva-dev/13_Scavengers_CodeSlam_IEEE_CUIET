@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milwaukee Band Saws - 3D Experience</title>
+    <meta name="description" content="Experience Milwaukee M18 FUEL Deep Cut Band Saw in a cinematic 3D product page with specs, reviews, and tools.">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            color: #111;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        :root {
+            --brand: #c8102e;
+            --brand-2: #ff1744;
+            --text: #ffffff;
+            --muted: rgba(255,255,255,0.7);
+        }
+
+        /* Hero Section with Advanced 3D */
+        .hero {
+            background: linear-gradient(135deg, #c8102e 0%, #a00d26 100%);
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1500px;
+        }
+
+        /* WebGL Canvas */
+        .webgl-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            animation: backgroundPulse 8s ease-in-out infinite;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(255,255,255,0.7);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: var(--brand);
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: slideDown 0.8s ease-out;
+            text-shadow: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+        }
+        .nav-links a {
+            color: rgba(0,0,0,0.7);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .nav-links a:hover {
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .menu-icon {
+            color: #111;
+            font-size: 28px;
+            cursor: pointer;
+            animation: slideDown 0.8s ease-out 0.2s backwards;
+            transition: all 0.3s;
+        }
+
+        .menu-icon:hover {
+            transform: rotate(90deg) scale(1.2);
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            transform-style: preserve-3d;
+        }
+
+        /* Sticky sub-navigation */
+        .subnav {
+            position: sticky;
+            top: 72px;
+            z-index: 90;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(0,0,0,0.06);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .subnav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 28px;
+            padding: 14px 20px;
+            justify-content: center;
+        }
+        .subnav a {
+            color: rgba(0,0,0,0.65);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 999px;
+            position: relative;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .subnav a:hover {
+            color: #000;
+            background: rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+        .subnav a::after {
+            content: '';
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: -8px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            border-radius: 3px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+        .subnav a.active {
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: #fff;
+        }
+        .subnav a.active::after,
+        .subnav a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .hero-title {
+            font-size: 120px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 
+                4px 4px 8px rgba(0,0,0,0.3),
+                0 0 40px rgba(255,255,255,0.3),
+                0 0 80px rgba(200,16,46,0.5);
+            animation: title3D 4s ease-in-out infinite;
+            transform: translateZ(100px);
+        }
+
+        .hero-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            animation: subtitle3D 3s ease-in-out infinite;
+            transform: translateZ(50px);
+        }
+
+        .hero-ctas {
+            display: inline-flex;
+            gap: 16px;
+            margin-top: 28px;
+            transform: translateZ(60px);
+        }
+        .btn {
+            border: none;
+            padding: 16px 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(200,16,46,0.5);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(200,16,46,0.7);
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.25);
+            backdrop-filter: blur(6px);
+        }
+        .btn-ghost:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Floating 3D Product Images */
+        .hero-images {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .product-float {
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 0.3s;
+        }
+
+        .product-float img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.5),
+                0 0 40px rgba(200,16,46,0.3);
+            transition: all 0.5s;
+        }
+
+        .product-float:nth-child(1) {
+            top: 15%;
+            left: 10%;
+            width: 200px;
+            animation: orbit3D 20s linear infinite, float3D 5s ease-in-out infinite;
+        }
+
+        .product-float:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            width: 180px;
+            animation: orbit3D 25s linear infinite reverse, float3D 6s ease-in-out infinite 1s;
+        }
+
+        .product-float:nth-child(3) {
+            bottom: 15%;
+            left: 15%;
+            width: 150px;
+            animation: orbit3D 30s linear infinite, float3D 7s ease-in-out infinite 2s;
+        }
+
+        /* Video Section with Tilt */
+        .video-section {
+            background: #fff;
+            padding: 150px 50px;
+            position: relative;
+            perspective: 2000px;
+        }
+
+        .video-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 
+                0 30px 80px rgba(200, 16, 46, 0.5),
+                0 0 100px rgba(200, 16, 46, 0.3);
+            transform-style: preserve-3d;
+            animation: videoTilt 8s ease-in-out infinite;
+        }
+
+        .video-placeholder {
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .video-el {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.7) 100%);
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            background: rgba(200, 16, 46, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 0 40px rgba(200, 16, 46, 0.8);
+            animation: playPulse 2s ease-in-out infinite;
+            transform-style: preserve-3d;
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.2) translateZ(50px);
+            box-shadow: 0 0 60px rgba(200, 16, 46, 1);
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 25px solid white;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 8px;
+        }
+
+        /* 3D Carousel */
+        .carousel-section {
+            padding: 150px 20px;
+            background: linear-gradient(180deg, #fff 0%, #f7f7f7 100%);
+            perspective: 2000px;
+        }
+
+        .carousel-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin: 0 auto 50px auto;
+            background: linear-gradient(90deg, #c8102e 0%, #ff6b6b 50%, #c8102e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .carousel-3d {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 0 auto;
+            max-width: 1400px;
+            transform-style: preserve-3d;
+        }
+
+        .carousel-track {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-item {
+            min-width: 350px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            scroll-snap-align: center;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(0,0,0,0.06);
+            transform-style: preserve-3d;
+            transition: all 0.5s;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .carousel-item:nth-child(2) { animation-delay: 0.5s; }
+        .carousel-item:nth-child(3) { animation-delay: 1s; }
+
+        .carousel-item:hover {
+            transform: translateY(-20px) rotateY(10deg) scale(1.05);
+            background: rgba(0,0,0,0.04);
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.5s;
+        }
+
+        .carousel-item:hover img {
+            transform: scale(1.1) rotateZ(5deg);
+        }
+
+        .product-name {
+            font-size: 14px;
+            color: #111;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 800;
+        }
+
+        /* Main Product 3D */
+        .main-product {
+            padding: 150px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            perspective: 2000px;
+            position: relative;
+        }
+
+        .main-product::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(200,16,46,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: glowMove 10s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .product-image {
+            position: relative;
+            transform-style: preserve-3d;
+            z-index: 1;
+        }
+
+        .product-image-inner {
+            transform: rotateY(0deg);
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .product-image:hover .product-image-inner {
+            transform: rotateY(20deg) rotateX(10deg);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5));
+            animation: productFloat 5s ease-in-out infinite;
+        }
+
+        .product-info {
+            padding: 40px;
+            transform-style: preserve-3d;
+            animation: slideInRight 1s ease-out;
+            z-index: 1;
+        }
+
+        .product-title {
+            font-size: 14px;
+            color: #c8102e;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .product-model {
+            font-size: 42px;
+            font-weight: 900;
+            color: #111;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: none;
+        }
+
+        .price {
+            font-size: 36px;
+            color: #c8102e;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: none;
+            animation: priceGlow 2s ease-in-out infinite;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, #c8102e 0%, #ff1744 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(200, 16, 46, 0.5);
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .add-to-cart::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 3s infinite;
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-5px) translateZ(20px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(200, 16, 46, 0.8);
+        }
+
+        .product-description {
+            margin-top: 40px;
+            line-height: 1.9;
+            color: #444;
+            font-size: 16px;
+        }
+
+        /* 3D Specifications */
+        .specifications {
+            background: #2f2f2f;
+            padding: 150px 50px;
+            color: #fff;
+            position: relative;
+            perspective: 2000px;
+        }
+
+        .spec-title {
+            text-align: center;
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 80px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 0%, #c8102e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: specTitle 3s ease-in-out infinite;
+        }
+
+        .spec-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-top: -60px;
+            margin-bottom: 60px;
+            font-size: 18px;
+        }
+
+        .spec-diagram {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.02);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.03);
+            transform-style: preserve-3d;
+            animation: specFloat 6s ease-in-out infinite;
+        }
+
+        .spec-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .spec-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+        }
+        .chip::before {
+            content: '✓';
+            color: #27e28a;
+            font-weight: 900;
+        }
+
+        .spec-table {
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .spec-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 22px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            transition: background 0.25s ease;
+        }
+        .spec-row:last-child { border-bottom: 0; }
+        .spec-row:hover { background: rgba(255,255,255,0.04); }
+        .spec-label {
+            color: rgba(255,255,255,0.7);
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            cursor: help;
+        }
+        .spec-value {
+            text-align: right;
+            color: #ff3b3b;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .spec-visual {
+            position: relative;
+        }
+        .spec-frame {
+            background: #0f1318;
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+            transform: rotate(-2deg);
+            position: relative;
+            overflow: hidden;
+        }
+        .spec-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px;
+            pointer-events: none;
+        }
+
+        .spec-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            filter: brightness(0.98) contrast(1.08) drop-shadow(0 16px 40px rgba(0,0,0,0.45));
+        }
+
+        .spec-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .btn-light {
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .btn-light:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 960px) {
+            .spec-layout {
+                grid-template-columns: 1fr;
+            }
+            .spec-value {
+                text-align: left;
+                margin-top: 6px;
+            }
+            .spec-row {
+                grid-template-columns: 1fr;
+            }
+            .spec-frame {
+                transform: none;
+            }
+        }
+
+        .diagram-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(200,16,46,0.2), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        /* 3D Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            perspective: 2000px;
+            padding: 80px 20px;
+            overflow: visible; /* allow hover-enlarged items to extend beyond grid bounds */
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+            will-change: transform;
+        }
+
+        /* pop-out when section enters viewport */
+        .image-grid.grid-pop {
+            transform: translateY(-40px) scale(1.02);
+            box-shadow: 0 40px 120px rgba(0,0,0,0.22);
+        }
+
+        .grid-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+            border: 1px solid rgba(0,0,0,0.06);
+            animation: none;
+            z-index: 0;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: grayscale(30%) saturate(0.9);
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.18) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-10px) scale(1.18);
+            z-index: 10;
+            box-shadow: 0 22px 60px rgba(0,0,0,0.18);
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.06);
+            filter: none;
+        }
+
+        .grid-item:hover::before {
+            opacity: 1;
+        }
+
+        /* Tone down playful float animations for a more refined feel */
+        .grid-item:nth-child(1),
+        .grid-item:nth-child(2),
+        .grid-item:nth-child(3),
+        .grid-item:nth-child(4) { animation: none; }
+
+        /* Reviews 3D Cards */
+        .reviews {
+            background: linear-gradient(180deg, #fff 0%, #f7f7f7 100%);
+            padding: 150px 50px;
+            color: #111;
+            perspective: 2000px;
+        }
+
+        .review-title {
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #c8102e;
+        }
+
+        .review-subtitle {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 80px;
+            text-shadow: none;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: rgba(0,0,0,0.03);
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid rgba(0,0,0,0.06);
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            transition: all 0.5s;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(200,16,46,0.1), transparent);
+            border-radius: 25px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-20px) rotateX(10deg) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+        }
+
+        .review-card:hover::before {
+            opacity: 1;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 24px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .stars span {
+            display: inline-block;
+            animation: starBounce 0.8s ease-out backwards;
+            transition: transform 0.3s;
+        }
+
+        .stars span:hover {
+            transform: scale(1.5) rotateZ(360deg);
+        }
+
+        .stars span:nth-child(1) { animation-delay: 0.1s; }
+        .stars span:nth-child(2) { animation-delay: 0.2s; }
+        .stars span:nth-child(3) { animation-delay: 0.3s; }
+        .stars span:nth-child(4) { animation-delay: 0.4s; }
+        .stars span:nth-child(5) { animation-delay: 0.5s; }
+
+        .review-text {
+            line-height: 1.9;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c8102e, #ff1744);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 10px 30px rgba(200, 16, 46, 0.5);
+            animation: avatarPulse 3s ease-in-out infinite;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .reviewer-title {
+            font-size: 13px;
+            color: rgba(0,0,0,0.6);
+        }
+
+        /* Tools Section */
+        .tools-section {
+            background: #fff;
+            padding: 150px 50px;
+            perspective: 2000px;
+        }
+
+        .tools-title {
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 80px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: rgba(0,0,0,0.03);
+            padding: 50px;
+            text-align: center;
+            border-radius: 25px;
+            border: 1px solid rgba(0,0,0,0.06);
+            transform-style: preserve-3d;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-25px) rotateY(-10deg) scale(1.05);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.12);
+            background: rgba(0,0,0,0.04);
+        }
+
+        .tool-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            transition: transform 0.5s;
+        }
+
+        .tool-card:hover img {
+            transform: scale(1.1) rotateZ(-5deg);
+        }
+
+        .tool-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .tool-rating {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        /* CTA Section */
+        .footer-cta {
+            background: linear-gradient(135deg, #c8102e 0%, #a00d26 100%);
+            padding: 120px 50px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-cta::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        .cta-title {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            text-shadow: 0 0 40px rgba(0,0,0,0.5);
+            animation: ctaFloat 4s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            background: white;
+            color: #c8102e;
+            border: none;
+            padding: 25px 60px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            transition: all 0.4s;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-10px) scale(1.1) rotateX(10deg);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+        }
+
+        /* Footer */
+        .footer {
+            background: #f5f5f5;
+            padding: 60px 50px;
+            text-align: center;
+            color: rgba(0,0,0,0.6);
+        }
+
+        .footer-logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--brand);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            animation: none;
+        }
+
+        /* Keyframe Animations */
+        @keyframes title3D {
+            0%, 100% {
+                transform: translateZ(100px) rotateX(0deg);
+            }
+            50% {
+                transform: translateZ(120px) rotateX(5deg);
+            }
+        }
+
+        @keyframes subtitle3D {
+            0%, 100% {
+                transform: translateZ(50px);
+            }
+            50% {
+                transform: translateZ(70px);
+            }
+        }
+
+        @keyframes orbit3D {
+            0% {
+                transform: rotateY(0deg) rotateX(0deg);
+            }
+            100% {
+                transform: rotateY(360deg) rotateX(360deg);
+            }
+        }
+
+        @keyframes float3D {
+            0%, 100% {
+                transform: translateY(0px) translateZ(0px);
+            }
+            50% {
+                transform: translateY(-30px) translateZ(30px);
+            }
+        }
+
+        @keyframes videoTilt {
+            0%, 100% {
+                transform: rotateX(5deg) rotateY(0deg);
+            }
+            50% {
+                transform: rotateX(-5deg) rotateY(5deg);
+            }
+        }
+
+        @keyframes playPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 40px rgba(200, 16, 46, 0.8);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 60px rgba(200, 16, 46, 1);
+            }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes productFloat {
+            0%, 100% {
+                transform: translateY(0px) rotateZ(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotateZ(2deg);
+            }
+        }
+
+        @keyframes glowMove {
+            0%, 100% {
+                top: 20%;
+                left: 10%;
+            }
+            50% {
+                top: 50%;
+                left: 70%;
+            }
+        }
+
+        @keyframes priceGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(200,16,46,0.8);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(200,16,46,1);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(200%);
+            }
+        }
+
+        @keyframes specFloat {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotateX(3deg);
+            }
+        }
+
+        @keyframes specTitle {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes gridFloat {
+            0%, 100% {
+                transform: translateZ(0px);
+            }
+            50% {
+                transform: translateZ(20px);
+            }
+        }
+
+        @keyframes starBounce {
+            0% {
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes ctaFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translateX(0) translateY(0);
+            }
+            100% {
+                transform: translateX(50px) translateY(50px);
+            }
+        }
+
+        @keyframes logoGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(200,16,46,0.5);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(200,16,46,1);
+            }
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 60px;
+                letter-spacing: 8px;
+            }
+
+            .main-product {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .spec-title {
+                font-size: 36px;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-title {
+                font-size: 36px;
+            }
+        }
+
+        /* 3D Specifications */
+        .specifications {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 150px 50px;
+            color: #fff;
+            position: relative;
+            perspective: 2000px;
+            overflow: hidden;
+        }
+
+        .specifications::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(200,16,46,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,23,68,0.1) 0%, transparent 50%);
+            animation: backgroundPulse 12s ease-in-out infinite;
+        }
+
+        .specifications::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(200,16,46,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200,16,46,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .spec-title {
+            text-align: center;
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 32px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 0%, #e6e6e6 40%, #ff3b3b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 0 18px rgba(200,16,46,0.22));
+        }
+
+        .spec-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.75);
+            margin-top: 0;
+            margin-bottom: 36px;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-label="Hero">
+        <div class="nav">
+            <div class="logo">MILWAUKEE</div>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#products">Products</a>
+                <a href="#specs">Specs</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#tools">Tools</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="menu-icon">☰</div>
+        </div>
+        
+        <!-- WebGL Background -->
+        <canvas id="hero-webgl" class="webgl-canvas"></canvas>
+
+        <div class="hero-images"></div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">BAND SAWS</h1>
+            <p class="hero-subtitle">Cordless Power Solutions</p>
+            <div class="hero-ctas" role="group" aria-label="Hero calls to action">
+                <a href="#products" class="btn btn-primary">Shop M18 Fuel</a>
+                <a href="#video" class="btn btn-ghost">Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Subnav -->
+    <div class="subnav" aria-label="Section navigation">
+        <div class="subnav-inner">
+            <a href="#home">Overview</a>
+            <a href="#product-main">Details</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#tools">Related</a>
+        </div>
+    </div>
+
+    <!-- Video Section -->
+    <section class="video-section" id="video" aria-label="Product Video">
+        <div class="video-container">
+            <div class="video-placeholder" data-video-mp4="https://cdn.videvo.net/videvo_files/video/free/2014-04/large_watermarked/Welding_3_1080p__Videvo.mp4" data-video-youtube="nGgeABA1am0" style="background: url('./product_1.png') center/cover;">
+                <div class="play-button">
+                    <div class="play-icon"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Carousel -->
+    <section class="carousel-section" id="products" aria-label="Products">
+        <h2 class="carousel-title">Products</h2>
+        <div class="carousel-3d">
+            <div class="carousel-track">
+                <div class="carousel-item">
+                    <img loading="lazy" src="./product_1.png" alt="M18 FUEL Hammer">
+                    <p class="product-name">M18 FUEL Hammer</p>
+                </div>
+                <div class="carousel-item">
+                    <img loading="lazy" src="./product_2.png" alt="M12 FUEL Hammer Drill">
+                    <p class="product-name">M12 FUEL Hammer Drill</p>
+                </div>
+                <div class="carousel-item">
+                    <img loading="lazy" src="./product_3.png" alt="M18 FUEL Impact Driver">
+                    <p class="product-name">M18 FUEL Impact Driver</p>
+                </div>
+                <!-- <div class="carousel-item">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=350&h=250&fit=crop" alt="Impact Driver">
+                    <p class="product-name">M18 FUEL Impact Driver</p>
+                </div>
+                <div class="carousel-item">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=350&h=250&fit=crop" alt="Hammer Drill">
+                    <p class="product-name">M18 FUEL Hammer Drill</p>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Highlights -->
+    <section class="tools-section" id="features" aria-label="Key Features">
+        <h1 class="carousel-title">Key Advantages</h1>
+        <div class="tools-grid">
+            <div class="tool-card" role="article" aria-label="Brushless motor">
+                <img loading="lazy" src="./key1.png" alt="Brushless motor close-up">
+                <h3 class="tool-name">POWERSTATE Brushless</h3>
+                <div class="tool-rating">Longer life • Higher torque</div>
+            </div>
+            <div class="tool-card" role="article" aria-label="Battery runtime">
+                <img loading="lazy" src="./key2.png" alt="REDLITHIUM battery pack">
+                <h3 class="tool-name">REDLITHIUM Runtime</h3>
+                <div class="tool-rating">5X more cuts per charge</div>
+            </div>
+            <div class="tool-card" role="article" aria-label="Precision cutting">
+                <img loading="lazy" src="./key3.png" alt="Precision cutting with sparks">
+                <h3 class="tool-name">Precision Cutting</h3>
+                <div class="tool-rating">Clean, consistent performance</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product -->
+    <section class="main-product" id="product-main" aria-label="Main Product">
+        <div class="product-image">
+            <div class="product-image-inner">
+                <img loading="lazy" src="./product_1.png" alt="Product 1">
+            </div>
+        </div>
+        <div class="product-info">
+            <p class="product-title">M18 FUEL™ Cordless</p>
+            <h2 class="product-model">DEEP CUT BAND SAW KIT</h2>
+            <div class="price">$479.00</div>
+            <button class="add-to-cart">► ADD TO CART</button>
+            <div class="product-description">
+                <p>The M18 FUEL™ Deep Cut Band Saw cuts faster than its corded counterparts, providing portability without sacrificing performance. The POWERSTATE™ brushless motor provides 5X more cuts per charge while maintaining cutting speed under heavy load.</p>
+                <br>
+                <p>The bandsaw delivers the fastest cuts in 2" SCH 40 pipe and 3" EMT, and cuts up to 4-5/8" material in a single pass. Features include integrated LED lighting, variable speed trigger, and tool-free blade changes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="specifications" id="specs" aria-label="Specifications">
+        <h2 class="spec-title">SPECIFICATIONS</h2>
+        <p class="spec-subtitle">Engineered for precision and power in the most demanding applications</p>
+        <div class="spec-diagram">
+            <div class="spec-layout">
+                <div class="spec-table" role="table" aria-label="Technical Specifications">
+                    <div class="spec-chips" aria-hidden="true">
+                        <span class="chip">POWERSTATE Brushless</span>
+                        <span class="chip">REDLITHIUM Battery</span>
+                        <span class="chip">Tool-Free Blade Change</span>
+                    </div>
+                    <div class="spec-row" role="row">
+                        <div class="spec-label" role="cell">Cut Capacity <span class="info-dot" title="Maximum rectangular cut in a single pass.">i</span></div>
+                        <div class="spec-value" role="cell">5" × 5"</div>
+                    </div>
+                    <div class="spec-row" role="row">
+                        <div class="spec-label" role="cell">Strokes Per Minute <span class="info-dot" title="Variable speed range for precise cuts.">i</span></div>
+                        <div class="spec-value" role="cell">0–280</div>
+                    </div>
+                    <div class="spec-row" role="row">
+                        <div class="spec-label" role="cell">Battery System <span class="info-dot" title="Compatible with all M18 tools and chargers.">i</span></div>
+                        <div class="spec-value" role="cell">M18 REDLITHIUM</div>
+                    </div>
+                    <div class="spec-row" role="row">
+                        <div class="spec-label" role="cell">Weight <span class="info-dot" title="Without blade; varies by configuration.">i</span></div>
+                        <div class="spec-value" role="cell">12.5 lbs</div>
+                    </div>
+                    <div class="spec-row" role="row">
+                        <div class="spec-label" role="cell">Blade Speed <span class="info-dot" title="Feet per minute at max setting.">i</span></div>
+                        <div class="spec-value" role="cell">280 FPM</div>
+                    </div>
+                    <div class="spec-row" role="row">
+                        <div class="spec-label" role="cell">LED Light <span class="info-dot" title="Integrated illumination of the cut line.">i</span></div>
+                        <div class="spec-value" role="cell">Integrated</div>
+                    </div>
+                    <div class="spec-actions" role="group" aria-label="Specification actions">
+                        <a class="btn-light" href="#gallery">View Gallery</a>
+                        <a class="btn-light" href="#tools">See Related Tools</a>
+                    </div>
+                </div>
+                <div class="spec-visual">
+                    <div class="spec-frame">
+                        <img loading="lazy" class="spec-image" src="./specification.png" alt="Technical specifications diagram">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Grid -->
+    <section class="image-grid" id="gallery" aria-label="Gallery">
+        <div class="grid-item">
+            <img loading="lazy" src="./product_1.png" alt="M18 FUEL Hammer action">
+        </div>
+        <div class="grid-item">
+            <img loading="lazy" src="./product_2.png" alt="M12 FUEL Hammer Drill close-up">
+        </div>
+        <div class="grid-item">
+            <img loading="lazy" src="./product_3.png" alt="M18 FUEL Impact Driver in use">
+        </div>
+        <div class="grid-item">
+            <img loading="lazy" src="./hero.png" alt="Milwaukee hero visual">
+        </div>
+        <div class="grid-item">
+            <img loading="lazy" src="./key1.png" alt="POWERSTATE Brushless motor detail">
+        </div>
+        <div class="grid-item">
+            <img loading="lazy" src="./key2.png" alt="REDLITHIUM battery system">
+        </div>
+        <div class="grid-item">
+            <img loading="lazy" src="./key3.png" alt="Precision cutting sparks">
+        </div>
+        <div class="grid-item">
+            <img loading="lazy" src="./a1.png" alt="Additional tool on jobsite">
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews" aria-label="Customer Reviews">
+        <p class="review-title">Customer Reviews</p>
+        <h2 class="review-subtitle">PROFESSIONALLY TESTED & APPROVED</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="review-text">"It's FAST! I've never had a battery powered tool perform better than a corded tool until this. It's amazing and has cut down on setup time significantly."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">JD</div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-name">JOHN DAVIDSON</div>
+                        <div class="reviewer-title">Professional Contractor</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="stars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="review-text">"Cuts through materials like butter. The cordless convenience means I can work anywhere on the job site without limitations."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">SR</div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-name">SARAH RICHARDS</div>
+                        <div class="reviewer-title">Industrial Technician</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="stars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="review-text">"Game changer for our crew. The battery life is impressive and it handles heavy-duty cuts with ease."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">MT</div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-name">MIKE TORRES</div>
+                        <div class="reviewer-title">Construction Foreman</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Tools -->
+    <section class="tools-section" id="tools" aria-label="Additional Tools">
+        <h2 class="tools-title">ADDITIONAL TOOLS</h2>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <img loading="lazy" src="./a1.png" alt="Portable Band Saw">
+                <h3 class="tool-name">PORTABLE BAND SAW</h3>
+                <div class="tool-rating">★★★★★ (324 REVIEWS)</div>
+            </div>
+            <div class="tool-card">
+                <img loading="lazy" src="./a2.png" alt="Circular Saw">
+                <h3 class="tool-name">6-1/2" CIRCULAR SAW</h3>
+                <div class="tool-rating">★★★★★ (487 REVIEWS)</div>
+            </div>
+            <div class="tool-card">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=350&h=250&fit=crop" alt="Right Angle Drill">
+                <h3 class="tool-name">RIGHT ANGLE DRILL</h3>
+                <div class="tool-rating">★★★★★ (256 REVIEWS)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tools-section" id="faq" aria-label="Frequently Asked Questions">
+        <h2 class="tools-title">FAQ</h2>
+        <div class="tools-grid">
+            <details class="tool-card">
+                <summary class="tool-name">What materials can it cut?</summary>
+                <div class="tool-rating" style="color: var(--muted);">Steel, aluminum, conduit, and 2&quot; SCH 40 pipe, among others.</div>
+            </details>
+            <details class="tool-card">
+                <summary class="tool-name">How long does the battery last?</summary>
+                <div class="tool-rating" style="color: var(--muted);">Up to 370+ cuts per charge depending on material and blade.</div>
+            </details>
+            <details class="tool-card">
+                <summary class="tool-name">Is there a work light?</summary>
+                <div class="tool-rating" style="color: var(--muted);">Yes, integrated LED work light for visibility.</div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="tools-section" id="contact" aria-label="Contact">
+        <h2 class="tools-title">CONTACT SALES</h2>
+        <div class="tools-grid">
+            <form id="contact-form" class="tool-card" novalidate aria-labelledby="contact-title">
+                <h3 id="contact-title" class="tool-name">Request a Quote</h3>
+                <div style="display:grid;gap:14px;text-align:left;">
+                    <label style="color:#fff;font-size:14px;">Name
+                        <input aria-label="Name" name="name" required placeholder="Full name" style="width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#fff;">
+                    </label>
+                    <label style="color:#fff;font-size:14px;">Email
+                        <input aria-label="Email" name="email" type="email" required placeholder="you@company.com" style="width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#fff;">
+                    </label>
+                    <label style="color:#fff;font-size:14px;">Message
+                        <textarea aria-label="Message" name="message" rows="4" placeholder="Tell us about your requirements" style="width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#fff;"></textarea>
+                    </label>
+                    <button type="submit" class="btn btn-primary" style="align-self:start;">Send</button>
+                    <div id="contact-feedback" role="status" aria-live="polite" style="color:var(--muted);font-size:14px;"></div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta">
+        <h2 class="cta-title">NOTHING BUT HEAVY DUTY. SINCE 1924.</h2>
+        <button class="cta-button">SHOP NOW</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">MILWAUKEE</div>
+        <p>© 2025 Milwaukee Tool. All Rights Reserved.</p>
+        <div style="max-width:720px;margin:20px auto 0;">
+            <form id="newsletter" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <input aria-label="Email" type="email" required placeholder="Enter your email address" style="flex:1;min-width:260px;max-width:420px;padding:14px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:#111;color:#fff;">
+                <button class="btn btn-primary" type="submit">Join Heavy Duty Club</button>
+            </form>
+            <div id="newsletter-status" role="status" aria-live="polite" style="margin-top:10px;color:rgba(255,255,255,0.6);"></div>
+        </div>
+    </footer>
+
+    <!-- Three.js module for hero WebGL -->
+    <script type="module">
+        import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+        const canvas = document.getElementById('hero-webgl');
+        const heroEl = document.querySelector('.hero');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(heroEl.clientWidth, heroEl.clientHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(55, heroEl.clientWidth / heroEl.clientHeight, 0.1, 100);
+        camera.position.set(0, 0.6, 4.2);
+
+        // Lights
+        const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+        const keyLight = new THREE.DirectionalLight(0xff3b3b, 1.2);
+        keyLight.position.set(2, 3, 2);
+        const rimLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        rimLight.position.set(-2, 2, -3);
+        scene.add(ambient, keyLight, rimLight);
+
+        // Group for parallax
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Torus knot centerpiece
+        const torusGeo = new THREE.TorusKnotGeometry(0.8, 0.26, 220, 32, 2, 3);
+        const torusMat = new THREE.MeshStandardMaterial({
+            color: 0xc8102e,
+            metalness: 0.85,
+            roughness: 0.25,
+            envMapIntensity: 1.2
+        });
+        const torus = new THREE.Mesh(torusGeo, torusMat);
+        torus.rotation.set(0.2, 0.4, 0);
+        group.add(torus);
+
+        // Particles
+        const particleCount = 1200;
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+            positions[i * 3 + 0] = (Math.random() - 0.5) * 20;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const pMat = new THREE.PointsMaterial({
+            color: 0xffffff,
+            size: 0.02,
+            sizeAttenuation: true,
+            transparent: true,
+            opacity: 0.8
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // Resize
+        function onResize() {
+            const w = heroEl.clientWidth;
+            const h = heroEl.clientHeight;
+            renderer.setSize(w, h);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+        }
+        window.addEventListener('resize', onResize);
+
+        // Parallax mouse
+        const mouse = { x: 0, y: 0 };
+        window.addEventListener('mousemove', (e) => {
+            const rect = heroEl.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            mouse.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        });
+
+        // Scroll depth subtle effect
+        let scrollY = 0;
+        window.addEventListener('scroll', () => {
+            const rect = heroEl.getBoundingClientRect();
+            const visible = Math.max(0, Math.min(1, 1 - Math.abs(rect.top) / rect.height));
+            scrollY = visible;
+        });
+
+        // Animate
+        const clock = new THREE.Clock();
+        function animate() {
+            const t = clock.getElapsedTime();
+            torus.rotation.x += 0.003;
+            torus.rotation.y += 0.006;
+            group.rotation.y += mouse.x * 0.02;
+            group.rotation.x += -mouse.y * 0.01;
+            particles.rotation.y = t * 0.02;
+            camera.position.z = 4.2 - scrollY * 0.4;
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        animate();
+        onResize();
+    </script>
+
+    <script>
+        // Enhanced 3D Mouse Tracking
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+
+            // Hero parallax
+            const floatingProducts = document.querySelectorAll('.product-float');
+            floatingProducts.forEach((product, index) => {
+                const speed = (index + 1) * 20;
+                const x = mouseX * speed;
+                const y = mouseY * speed;
+                product.style.transform = `translate(${x}px, ${y}px) rotateX(${mouseY * 10}deg) rotateY(${mouseX * 10}deg)`;
+            });
+
+            // Video container tilt
+            const videoContainer = document.querySelector('.video-container');
+            if (videoContainer) {
+                const rect = videoContainer.getBoundingClientRect();
+                const videoX = (e.clientX - rect.left) / rect.width - 0.5;
+                const videoY = (e.clientY - rect.top) / rect.height - 0.5;
+                videoContainer.style.transform = `rotateX(${-videoY * 15}deg) rotateY(${videoX * 15}deg) scale(1.02)`;
+            }
+
+            // 3D Cards tilt
+            document.querySelectorAll('.carousel-item, .review-card, .tool-card').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = (e.clientX - rect.left) / rect.width - 0.5;
+                const cardY = (e.clientY - rect.top) / rect.height - 0.5;
+                
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    card.style.transform = `perspective(1000px) rotateX(${-cardY * 10}deg) rotateY(${cardX * 10}deg)`;
+                }
+            });
+        });
+
+        // Reset transforms on mouse leave
+        document.addEventListener('mouseleave', () => {
+            document.querySelectorAll('.carousel-item, .review-card, .tool-card').forEach(card => {
+                card.style.transform = '';
+            });
+        });
+
+        // Add to cart 3D animation
+        const cartButton = document.querySelector('.add-to-cart');
+        cartButton.addEventListener('click', function() {
+            this.style.transform = 'scale(0.95) translateZ(0px)';
+            this.textContent = '✓ ADDED TO CART';
+            this.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+            
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 100);
+            
+            setTimeout(() => {
+                this.textContent = '► ADD TO CART';
+                this.style.background = 'linear-gradient(135deg, #c8102e 0%, #ff1744 100%)';
+            }, 2500);
+        });
+
+        // Play button click: swap placeholder for YouTube iframe (or MP4 fallback)
+        const playButton = document.querySelector('.play-button');
+        playButton.addEventListener('click', function(e) {
+            const placeholder = this.closest('.video-placeholder');
+            if (placeholder && !placeholder.dataset.played) {
+                const ytId = placeholder.getAttribute('data-video-youtube');
+                if (ytId) {
+                    const iframe = document.createElement('iframe');
+                    iframe.className = 'video-el';
+                    iframe.setAttribute('src', `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`);
+                    iframe.setAttribute('title', 'YouTube video player');
+                    iframe.setAttribute('frameborder', '0');
+                    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                    iframe.setAttribute('allowfullscreen', '');
+                    placeholder.style.background = 'none';
+                    placeholder.innerHTML = '';
+                    placeholder.appendChild(iframe);
+                    placeholder.dataset.played = 'true';
+                } else {
+                    const mp4 = placeholder.getAttribute('data-video-mp4');
+                    const video = document.createElement('video');
+                    video.className = 'video-el';
+                    video.setAttribute('playsinline', '');
+                    video.setAttribute('controls', '');
+                    video.setAttribute('autoplay', '');
+                    video.muted = true;
+                    video.innerHTML = `<source src="${mp4}" type="video/mp4">`;
+                    placeholder.style.background = 'none';
+                    placeholder.innerHTML = '';
+                    placeholder.appendChild(video);
+                    placeholder.dataset.played = 'true';
+                    video.play().catch(()=>{ /* autoplay may be blocked; controls visible */ });
+                }
+            }
+
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255,255,255,0.6)';
+            ripple.style.width = ripple.style.height = '300px';
+            ripple.style.left = ripple.style.top = '50%';
+            ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+            ripple.style.animation = 'rippleEffect 0.6s ease-out';
+            ripple.style.pointerEvents = 'none';
+            
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Add ripple keyframe
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rippleEffect {
+                to {
+                    transform: translate(-50%, -50%) scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Scroll animations with 3D transforms
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) rotateX(0deg)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections for scroll animations
+        document.querySelectorAll('.main-product, .specifications, .reviews, .tools-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(100px) rotateX(-10deg)';
+            section.style.transition = 'all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            observer.observe(section);
+        });
+
+        // Carousel smooth scroll
+        const carouselTrack = document.querySelector('.carousel-track');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        carouselTrack.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - carouselTrack.offsetLeft;
+            scrollLeft = carouselTrack.scrollLeft;
+        });
+
+        carouselTrack.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+
+        carouselTrack.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+
+        carouselTrack.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - carouselTrack.offsetLeft;
+            const walk = (x - startX) * 2;
+            carouselTrack.scrollLeft = scrollLeft - walk;
+        });
+
+        // Parallax scroll effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+
+            // Hero elements
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px) translateZ(100px)`;
+            }
+
+            // 3D Grid parallax
+            document.querySelectorAll('.grid-item').forEach((item, index) => {
+                const speed = 0.1 + (index * 0.05);
+                const rect = item.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    item.style.transform = `translateZ(${(window.innerHeight - rect.top) * speed}px)`;
+                }
+            });
+        });
+
+        // Gallery "pop-out" when entering viewport
+        const gallery = document.getElementById('gallery');
+        if (gallery && 'IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        gallery.classList.add('grid-pop');
+                    } else {
+                        gallery.classList.remove('grid-pop');
+                    }
+                });
+            }, { threshold: 0.2 });
+            obs.observe(gallery);
+        }
+
+        // FAQ accordion keyboard accessibility
+        document.querySelectorAll('#faq details summary').forEach(s => {
+            s.setAttribute('role', 'button');
+            s.setAttribute('tabindex', '0');
+            s.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    s.click();
+                }
+            });
+        });
+
+        // Contact form basic validation
+        const contactForm = document.getElementById('contact-form');
+        const feedback = document.getElementById('contact-feedback');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(contactForm);
+                const name = String(formData.get('name') || '').trim();
+                const email = String(formData.get('email') || '').trim();
+                const message = String(formData.get('message') || '').trim();
+                if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    feedback.textContent = 'Please enter a valid name and email.';
+                    feedback.style.color = '#ff7b7b';
+                    return;
+                }
+                feedback.textContent = 'Thanks! We will get back to you shortly.';
+                feedback.style.color = 'var(--muted)';
+                contactForm.reset();
+            });
+        }
+
+        // Add floating particles to hero
+        const hero = document.querySelector('.hero');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            hero.appendChild(particle);
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Subnav active link highlighting
+        const subnavLinks = Array.from(document.querySelectorAll('.subnav a'));
+        const sectionIds = subnavLinks.map(a => a.getAttribute('href'));
+        const sections = sectionIds.map(id => document.querySelector(id));
+        const highlight = () => {
+            let activeIndex = 0;
+            sections.forEach((sec, i) => {
+                if (!sec) return;
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= 120 && rect.bottom >= 120) {
+                    activeIndex = i;
+                }
+            });
+            subnavLinks.forEach((a, i) => {
+                if (i === activeIndex) a.classList.add('active');
+                else a.classList.remove('active');
+            });
+        };
+        window.addEventListener('scroll', highlight, { passive: true });
+        window.addEventListener('load', highlight);
+
+        // Newsletter mock submission
+        const newsletter = document.getElementById('newsletter');
+        const newsletterStatus = document.getElementById('newsletter-status');
+        if (newsletter) {
+            newsletter.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = newsletter.querySelector('input[type="email"]').value.trim();
+                const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                if (!valid) {
+                    newsletterStatus.textContent = 'Please enter a valid email.';
+                    newsletterStatus.style.color = '#ff7b7b';
+                    return;
+                }
+                newsletterStatus.textContent = 'Thanks for joining the Heavy Duty Club!';
+                newsletterStatus.style.color = 'rgba(255,255,255,0.7)';
+                newsletter.reset();
+            });
+        }
+    </script>
+</body>
+</html>
